@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Reklamų serija mokymosi platformai · pasiūlymas · prod.lt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: one white paper document on a cool grey desk; black bands, steel-blue accents, brutalist 2px lines (prod.lt v7). Single light look by design. */
+:root{--ink:#0a0a0a;--paper:#fff;--steel:#82C2F6;--grey:#6b6b6b;--line:#0a0a0a;--hair:#e2e2e2;--desk:#f2f4f7;--warm:#E8A33D;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);background:var(--desk);line-height:1.5;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.toolbar .note{font-size:14px;color:var(--ink);min-width:0;flex:1 1 280px}
+.toolbar .note strong{font-weight:800}
+.btn{font-family:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:0;padding:9px 16px;cursor:pointer;letter-spacing:.02em}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn:focus-visible,[role=button]:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.doc{background:var(--paper);border:2px solid var(--line);box-shadow:0 10px 40px rgba(10,10,10,.10)}
+.logo{background:var(--ink);color:var(--paper);font-weight:900;font-size:30px;letter-spacing:-.02em;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo .dot{color:var(--steel)}
+.badge{background:var(--warm);color:var(--ink);font-weight:700;font-size:12px;padding:8px 16px;border-radius:2px;white-space:nowrap;letter-spacing:.02em}
+.titleblock{background:var(--steel);padding:22px 26px;border-top:2px solid var(--line)}
+.titleblock h1{font-size:clamp(20px,4.5vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.1;text-transform:uppercase;text-wrap:balance}
+.titleblock p{margin-top:8px;font-weight:500}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line)}
+.meta div{padding:12px 16px;border-left:1px solid var(--hair);border-top:1px solid var(--hair);min-width:0}
+.meta div:nth-child(-n+3){border-top:none}
+.meta div:nth-child(3n+1){border-left:none}
+.meta .k{font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:var(--grey);font-weight:700;display:block;margin-bottom:2px}
+.meta .v{font-weight:700;font-size:13px}
+section{padding:26px 26px 6px}
+.sechead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.sechead .idx{font-size:22px;font-weight:800;color:var(--steel);line-height:1}
+.sechead h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.13em}
+ul.variants{list-style:none;margin-top:14px;border:2px solid var(--line)}
+ul.variants li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--hair)}
+ul.variants li:last-child{border-bottom:none}
+.vno{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--ink);color:var(--steel);font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+.vtxt{min-width:0}
+.vamt{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vamt small,.totcard .head .amt small{font-size:.62em;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.hint{font-size:8pt;font-style:italic;color:var(--grey);margin-bottom:8px}
+.tablewrap{overflow-x:auto}
+table.est{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.est thead th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line);font-weight:700}
+table.est thead th.num{text-align:right}
+tr.grp>td{background:var(--ink);color:var(--paper);cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:9px 10px;user-select:none}
+tr.grp .code{color:var(--steel);margin-right:8px}
+tr.grp .scope{color:var(--steel);margin-left:8px;text-transform:none;letter-spacing:.02em;font-weight:600}
+tr.grp .gsum{float:right;color:var(--paper)}
+tr.grp .chev{display:inline-block;width:18px;font-size:15px;transition:transform .18s ease;color:var(--steel)}
+tr.grp.collapsed .chev{transform:rotate(-90deg)}
+tbody tr.item td{padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr.item.sub td{font-weight:700;font-size:12px;padding-top:14px}
+tr.item .num{text-align:right;white-space:nowrap;font-weight:600}
+tr.item .unit{color:var(--grey);font-size:12px}
+tr.item.opt td{color:var(--grey);font-style:italic}
+.qty{color:var(--grey);font-size:12px;margin-right:2px}
+tr.hiddenrow{display:none}
+.fineprint{font-size:12px;color:var(--grey);margin:6px 2px 0}
+.totals{padding:8px 26px 26px}
+.totcard{border:2px solid var(--line);margin-top:16px}
+.totcard .head{background:var(--steel);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;cursor:pointer;user-select:none}
+.totcard .head .lbl{font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.totcard .head .amt{font-weight:900;font-size:19px;font-variant-numeric:tabular-nums}
+.totcard .head .chev{color:var(--ink);font-size:18px;display:inline-block;transition:transform .18s}
+.totcard.collapsed .head .chev{transform:rotate(-90deg)}
+.totcard .body{border-top:2px solid var(--line)}
+.totcard.collapsed .body{display:none}
+.totline{display:flex;justify-content:space-between;gap:12px;padding:9px 18px;border-bottom:1px solid var(--hair);font-size:13px}
+.totline:last-child{border-bottom:none}
+.totline .amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.collapsible .sechead{cursor:pointer;user-select:none}
+.collapsible .sechead .chev{margin-left:auto;color:var(--steel);transition:transform .18s;font-size:22px;line-height:1}
+.collapsible.collapsed .sechead .chev{transform:rotate(-90deg)}
+.collapsible.collapsed .cbody{display:none}
+ol.notes{list-style:none;counter-reset:n}
+ol.notes li{counter-increment:n;position:relative;padding:9px 0 9px 40px;border-bottom:1px solid var(--hair);font-size:13px}
+ol.notes li:last-child{border-bottom:none}
+ol.notes li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:9px;font-weight:800;color:var(--steel);font-variant-numeric:tabular-nums}
+.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sched.one{grid-template-columns:minmax(0,420px)}
+.sched.two{grid-template-columns:repeat(2,1fr)}
+.totcard .lbl .vno{background:var(--ink);color:var(--steel)}
+.schcol{min-width:0}
+.schcol h3{background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
+.schcol ol{list-style:none;border:2px solid var(--line);border-top:none}
+.schcol li{display:flex;gap:10px;padding:7px 12px;border-bottom:1px solid var(--hair);font-size:12.5px;align-items:flex-start}
+.schcol li:last-child{border-bottom:none}
+.schcol .d{font-weight:800;min-width:22px;color:var(--steel);font-variant-numeric:tabular-nums}
+.sched-note{font-size:12px;color:var(--grey);margin-top:12px}
+footer.docfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px solid var(--line);padding:16px 26px;font-size:12px;margin-top:20px}
+footer.docfoot .name{font-weight:800}
+footer.docfoot .contact{color:var(--grey)}
+footer.docfoot a{color:inherit;text-decoration:underline;text-decoration-color:var(--steel);text-decoration-thickness:2px;text-underline-offset:3px}
+footer.docfoot a:hover{color:var(--ink)}
+.logo a{color:inherit;text-decoration:none}
+.pagefoot{text-align:center;color:var(--grey);font-size:11px;margin-top:22px}
+@media(max-width:820px){.sched{grid-template-columns:1fr}}
+@media(max-width:640px){.meta{grid-template-columns:1fr 1fr}.meta div{border-top:1px solid var(--hair);border-left:1px solid var(--hair)}.meta div:nth-child(-n+2){border-top:none}.meta div:nth-child(odd){border-left:none}
+  section,.totals{padding-left:16px;padding-right:16px}.logo,.titleblock,footer.docfoot{padding-left:16px;padding-right:16px}
+  ul.variants li{grid-template-columns:30px 1fr}.vamt{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none!important}}
+@media(max-width:640px){
+  .tablewrap{overflow-x:visible}
+  table.est{min-width:0;display:block;width:100%}
+  table.est thead{display:none}
+  table.est tbody{display:block;width:100%}
+  tr.grp,tr.grp>td{display:block}
+  tr.grp>td{padding:10px 10px;line-height:1.35}
+  tr.grp>td{position:relative;padding-right:84px}
+  tr.grp .gsum{position:absolute;top:10px;right:10px;float:none}
+  tr.grp .scope{display:block;margin:2px 0 0 26px}
+  tr.item.sub,tr.item.sub td{display:block}
+  tr.item:not(.sub){display:grid;grid-template-columns:auto auto 1fr auto;column-gap:6px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--hair)}
+  tr.item:not(.sub) td{display:block;border:0;padding:0}
+  tr.item:not(.sub) td:first-child{grid-column:1/-1;margin-bottom:2px}
+  tr.item:not(.sub) td:nth-child(2),tr.item:not(.sub) td:nth-child(3),tr.item:not(.sub) td:nth-child(4){text-align:left;font-size:12px;font-weight:500;color:var(--grey)}
+  tr.item:not(.sub) td:nth-child(4)::before{content:"× "}
+  tr.item:not(.sub) td:nth-child(5){text-align:right}
+  tr.hiddenrow{display:none!important}
+}
+.desc{display:block;font-size:12px;color:var(--grey);font-weight:400;line-height:1.45;margin-top:3px;max-width:520px}
+tr.item.opt .desc{font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="toolbar">
+    <span class="note" id="hintTop"><strong>Norėdami išskleisti tekstą, spauskite ant rodyklyčių ▸.</strong> Tekstas automatiškai išsiskleis po <strong id="cd">10</strong> s.</span>
+    <button class="btn" id="toggleAll" type="button">Išskleisti viską</button>
+  </div>
+  <div class="doc">
+    <div class="logo"><a href="https://www.prod.lt" target="_blank" rel="noopener">prod<span class="dot">.</span>lt</a><div class="badge">DI ARBA FILMAVIMAS · 9:16 + 16:9</div></div>
+    <div class="titleblock"><h1>Šmaikščių reklamų serija mokymosi platformai</h1><p>3 video po 15 s socialiniams tinklams · formatai 9:16 ir 16:9 · du gamybos būdai: DI arba filmavimas su aktoriais · pridavimas iki Kalėdų</p></div>
+    <div class="meta">
+      <div><span class="k">Dokumentas</span><span class="v">Pasiūlymas ir sąmata</span></div>
+      <div><span class="k">Data</span><span class="v">2026-12-08</span></div>
+      <div><span class="k">Versija</span><span class="v">v1</span></div>
+      <div><span class="k">Klientas</span><span class="v">Lina</span></div>
+      <div><span class="k">Projektas</span><span class="v">Mokymosi platformos reklamos</span></div>
+      <div><span class="k">Galioja iki</span><span class="v">2026-12-31</span></div>
+    </div>
+    <section class="concept"><div class="sechead"><span class="idx">A</span><h2>Koncepcija ir metodas</h2></div>
+      <p>Siūlome <strong>3 trumpų reklamų seriją</strong> su tuo pačiu herojumi ir ta pačia struktūra. Kiekvienas video perdeda kasdienę mokymosi bėdą iki absurdo, o tada parodo, kaip jūsų platforma ją išsprendžia. Serija spėtų iki sausio, kai daug žmonių duoda naujametinius pažadus išmokti ko nors naujo.</p>
+      <ul class="variants">
+        <li><span class="vno">1</span><span class="vtxt"><strong>„Vadovėlių bokštas“.</strong> Herojus bando ko nors išmokti tarp vadovėlių kalnų, lipnių lapelių ir 47 atidarytų naršyklės skirtukų, kol viskas sugriūva. Diktorius: „Yra paprasčiau.“ Telefone atsidaro jūsų platforma.</span><span class="vamt">15 s</span></li>
+        <li><span class="vno">2</span><span class="vtxt"><strong>„Motyvacijos stotelė“.</strong> Herojus stotelėje laukia motyvacijos tarsi autobuso. Keičiasi metų laikai, jį užsninga, o autobuso vis nėra. Diktorius: „Nelauk motyvacijos. Pradėk nuo kelių minučių per dieną.“</span><span class="vamt">15 s</span></li>
+        <li><span class="vno">3</span><span class="vtxt"><strong>„Mokytojas visur“.</strong> Korepetitorius su lenta seka herojų į parduotuvę, autobusą ir net iki vonios durų. Diktorius: „Mokykis kada nori ir kur nori. Be šito.“ Pabaigoje platforma telefone.</span><span class="vamt">15 s</span></li>
+      </ul>
+      <p style="margin-top:14px"><strong>Struktūra.</strong> 0–3 s kabliukas, kad žmogus nebeslinktų toliau, 3–10 s situacija iki absurdo, 10–15 s jūsų platforma ir kvietimas veikti. Siužetas aiškus ir išjungus garsą, nes socialiniuose tinkluose dalis žmonių video žiūri be jo.</p>
+      <p style="margin-top:14px">Tą pačią seriją galime sukurti dviem būdais (be PVM):</p>
+      <ul class="variants">
+        <li><span class="vno">1</span><span class="vtxt"><strong>DI serija.</strong> Herojus, aplinkos ir visi kadrai sukuriami su DI, be filmavimo. Greičiausias ir pigiausias būdas.</span><span class="vamt">2 750 €</span></li>
+        <li><span class="vno">2</span><span class="vtxt"><strong>Filmuota serija su aktoriais.</strong> Visi 3 video nufilmuojami per vieną dieną Kaune su profesionaliais aktoriais. Gyva vaidyba geriausiai perteikia humorą.</span><span class="vamt">10 241 €</span></li>
+      </ul>
+    </section>
+    <section>
+      <div class="sechead"><span class="idx">B</span><h2>Sąmata (EUR, be PVM)</h2></div>
+      <p class="hint">Pastaba: pozicijų grupes (B1, B2, B3) galima suskleisti / išskleisti paspaudus juodą juostą.</p>
+      <div class="tablewrap"><table class="est"><thead><tr><th>Pozicija</th><th class="num">Kiekis</th><th>Vnt.</th><th class="num">Įkainis</th><th class="num">Viso</th></tr></thead>
+      <tbody>
+<tr class="grp" data-g="0" tabindex="0" role="button" aria-expanded="true"><td colspan="5"><span class="chev">▾</span><span class="code">B1</span>Kūryba ir administravimas<span class="scope">· abiem variantams</span><span class="gsum">350 €</span></td></tr>
+<tr class="item child-0"><td>Serijos koncepcija ir 3 scenarijai<span class="desc">Bendra serijos idėja, 3 scenarijai pagal sekundes ir diktoriaus tekstai lietuvių kalba, pritaikyti jūsų platformai ir auditorijai.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-0"><td>Administravimas<span class="desc">Sutartis, sąskaitos, dokumentai.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">50</td><td class="num">50</td></tr>
+<tr class="grp" data-g="1" tabindex="0" role="button" aria-expanded="true"><td colspan="5"><span class="chev">▾</span><span class="code">B2</span>DI gamyba ir postprodukcija<span class="scope">· tik 1 variantui</span><span class="gsum">2 150 €</span></td></tr>
+<tr class="item child-1"><td>Prodiusavimas<span class="desc">Projekto valdymas, terminai, kokybės kontrolė, komunikacija su jumis ir galutinių failų pridavimas.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-1"><td>DI režisierius<span class="desc">Kadrų planas (storyboard), vizualinis stilius, komedijos ritmas ir režisūrinė priežiūra viso generavimo metu.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">600</td><td class="num">600</td></tr>
+<tr class="item child-1"><td>Personažai ir aplinkos<span class="desc">Serijos herojus ir aplinkos sukuriami vieną kartą ir išlaikomi vienodi visuose 3 video, kad serija atrodytų vientisa.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">150</td><td class="num">150</td></tr>
+<tr class="item child-1"><td>DI video generavimas<span class="desc">Vienas 15 s video. Įskaičiuoti DI įrankių kreditai ir bandymai, reikalingi kokybiškam rezultatui.</span></td><td class="num"><span class="qty">3</span></td><td class="unit">video</td><td class="num">150</td><td class="num">450</td></tr>
+<tr class="item child-1"><td>Galinis kadras su logotipu<span class="desc">Platformos logotipas, ekrano vaizdas ir kvietimas veikti su nesudėtinga animacija. Vienas visai serijai.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">100</td><td class="num">100</td></tr>
+<tr class="item child-1"><td>Montažas ir spalvų korekcija<span class="desc">Vienas 15 s video: ritmas pagal juokelį ir diktoriaus tekstą, vientisa spalvinė išraiška.</span></td><td class="num"><span class="qty">3</span></td><td class="unit">video</td><td class="num">100</td><td class="num">300</td></tr>
+<tr class="item child-1"><td>Muzika, garso efektai ir diktoriaus balsas su DI<span class="desc">Vienas 15 s video: muzika, komiški garso efektai ir lietuviškas diktoriaus tekstas, suvesti į vieną takelį.</span></td><td class="num"><span class="qty">3</span></td><td class="unit">video</td><td class="num">50</td><td class="num">150</td></tr>
+<tr class="item child-1"><td>Formatai 9:16 ir 16:9<span class="desc">9:16 socialiniams tinklams („Instagram“, „Facebook“, „TikTok“, „YouTube Shorts“) ir 16:9 „YouTube“ bei svetainei.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">100</td><td class="num">100</td></tr>
+<tr class="item child-1"><td>2 pataisymų ratai<span class="desc">Po pirmų video versijų pateikimo.</span></td><td class="num"><span class="qty">2</span></td><td class="unit">ratas</td><td class="num">0</td><td class="num">nemokamai</td></tr>
+<tr class="item child-1 opt"><td>Papildomas video serijoje (opcija)<span class="desc">Dar vienas 15 s video tame pačiame stiliuje su tais pačiais personažais.</span></td><td class="num"><span class="qty">0</span></td><td class="unit">video</td><td class="num">500</td><td class="num">–</td></tr>
+<tr class="item child-1 opt"><td>Kiekvienas papildomas pataisymų ratas (opcija)</td><td class="num"><span class="qty">0</span></td><td class="unit">ratas</td><td class="num">150</td><td class="num">–</td></tr>
+<tr class="grp" data-g="2" tabindex="0" role="button" aria-expanded="true"><td colspan="5"><span class="chev">▾</span><span class="code">B3</span>Filmavimas su aktoriais, 1 diena Kaune<span class="scope">· tik 2 variantui</span><span class="gsum">8 960 €</span></td></tr>
+<tr class="item sub child-2"><td colspan="5">Parengiamieji darbai ir komanda:</td></tr>
+<tr class="item child-2"><td>Prodiusavimas<span class="desc">Projekto valdymas, aktorių atranka, lokacija, komanda, filmavimo dienos organizavimas ir galutinių failų pridavimas.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">800</td><td class="num">800</td></tr>
+<tr class="item child-2"><td>Režisierius<span class="desc">Kadrų planas, darbas su aktoriais ir komedijos ritmu, režisūra filmavimo dieną ir montažo priežiūra.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">1 000</td><td class="num">1 000</td></tr>
+<tr class="item child-2"><td>Aktorių atranka (kastingas)<span class="desc">Aktorių pasiūlymai su nuotraukomis ir vaizdo įrašais, jūs pasirenkate.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">100</td><td class="num">100</td></tr>
+<tr class="item child-2"><td>Operatorius</td><td class="num"><span class="qty">1</span></td><td class="unit">pamaina</td><td class="num">700</td><td class="num">700</td></tr>
+<tr class="item child-2"><td>Apšvietėjas</td><td class="num"><span class="qty">1</span></td><td class="unit">pamaina</td><td class="num">320</td><td class="num">320</td></tr>
+<tr class="item child-2"><td>Garso operatorius</td><td class="num"><span class="qty">1</span></td><td class="unit">pamaina</td><td class="num">350</td><td class="num">350</td></tr>
+<tr class="item child-2"><td>Grimas</td><td class="num"><span class="qty">1</span></td><td class="unit">pamaina</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-2"><td>Dailininkas<span class="desc">Lokacijos paruošimas, rekvizitas ir kostiumai pagal scenarijus.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">pamaina</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-2"><td>Rekvizitas ir kostiumai</td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">100</td><td class="num">100</td></tr>
+<tr class="item sub child-2"><td colspan="5">Aktoriai:</td></tr>
+<tr class="item child-2"><td>Aktorius, panauda internete<span class="desc">Filmavimo diena su panauda internete ir socialiniuose tinkluose, be foto panaudos.</span></td><td class="num"><span class="qty">3</span></td><td class="unit">aktorius</td><td class="num">400</td><td class="num">1 200</td></tr>
+<tr class="item sub child-2"><td colspan="5">Technika, lokacija ir logistika:</td></tr>
+<tr class="item child-2"><td>Kameros ir objektyvų nuoma</td><td class="num"><span class="qty">1</span></td><td class="unit">diena</td><td class="num">400</td><td class="num">400</td></tr>
+<tr class="item child-2"><td>Apšvietimo įranga</td><td class="num"><span class="qty">1</span></td><td class="unit">diena</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-2"><td>Garso įranga</td><td class="num"><span class="qty">1</span></td><td class="unit">diena</td><td class="num">200</td><td class="num">200</td></tr>
+<tr class="item child-2"><td>Kameros ir apšvietimo transportas</td><td class="num"><span class="qty">1</span></td><td class="unit">diena</td><td class="num">150</td><td class="num">150</td></tr>
+<tr class="item child-2"><td>Lokacija<span class="desc">Viena lokacija Kaune, kurioje nufilmuojami visi 3 video (pvz., butas ar biuras).</span></td><td class="num"><span class="qty">1</span></td><td class="unit">diena</td><td class="num">600</td><td class="num">600</td></tr>
+<tr class="item child-2"><td>Komandos kelionė Vilnius–Kaunas</td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">150</td><td class="num">150</td></tr>
+<tr class="item child-2"><td>Maitinimas filmavimo dieną<span class="desc">Komanda, aktoriai ir jūsų atstovai.</span></td><td class="num"><span class="qty">13</span></td><td class="unit">žm.</td><td class="num">30</td><td class="num">390</td></tr>
+<tr class="item sub child-2"><td colspan="5">Postprodukcija ir garsas:</td></tr>
+<tr class="item child-2"><td>Montažas<span class="desc">Vienas 15 s video: ritmas pagal juokelį, galinis kadras su logotipu, formatai 9:16 ir 16:9.</span></td><td class="num"><span class="qty">3</span></td><td class="unit">video</td><td class="num">200</td><td class="num">600</td></tr>
+<tr class="item child-2"><td>Spalvų korekcija<span class="desc">Visi 3 video vienoje spalvinėje išraiškoje.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">300</td><td class="num">300</td></tr>
+<tr class="item child-2"><td>Diktoriaus įrašas ir balso honoraras<span class="desc">Profesionalaus diktoriaus įrašas garso studijoje.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">200</td><td class="num">200</td></tr>
+<tr class="item child-2"><td>Muzika ir garso darbai<span class="desc">Muzika, garso efektai ir galutinis garso suvedimas visiems 3 video.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">400</td><td class="num">400</td></tr>
+<tr class="item child-2"><td>Galinis kadras su logotipu<span class="desc">Platformos logotipas, ekrano vaizdas ir kvietimas veikti su nesudėtinga animacija.</span></td><td class="num"><span class="qty">1</span></td><td class="unit">kompl.</td><td class="num">100</td><td class="num">100</td></tr>
+<tr class="item child-2"><td>2 pataisymų ratai<span class="desc">Po pirmų video versijų pateikimo.</span></td><td class="num"><span class="qty">2</span></td><td class="unit">ratas</td><td class="num">0</td><td class="num">nemokamai</td></tr>
+<tr class="item child-2 opt"><td>Papildomas video tą pačią filmavimo dieną (opcija)<span class="desc">Ketvirtas scenarijus, nufilmuotas su ta pačia komanda ir aktoriais.</span></td><td class="num"><span class="qty">0</span></td><td class="unit">video</td><td class="num">700</td><td class="num">–</td></tr>
+<tr class="item child-2 opt"><td>Kiekvienas papildomas pataisymų ratas (opcija)</td><td class="num"><span class="qty">0</span></td><td class="unit">ratas</td><td class="num">150</td><td class="num">–</td></tr>
+      </tbody></table></div>
+      <p class="fineprint">Visos sumos nurodytos eurais (EUR), be PVM. Opcijos į bendrą sumą neįskaičiuotos.</p>
+    </section>
+    <div class="totals">
+<div class="totcard" data-t="1">
+  <div class="head" tabindex="0" role="button" aria-expanded="true"><span class="lbl"><span class="vno">1</span>Iš viso · DI serija <span class="chev">▾</span></span><span class="amt">2 750 €</span></div>
+  <div class="body">
+    <div class="totline"><span>Suma (B1 + B2)</span><span class="amt">2 500 €</span></div>
+    <div class="totline"><span>Studijos mokestis (10 %)</span><span class="amt">250 €</span></div>
+  </div>
+</div>
+<div class="totcard" data-t="2">
+  <div class="head" tabindex="0" role="button" aria-expanded="true"><span class="lbl"><span class="vno">2</span>Iš viso · Filmuota serija su aktoriais <span class="chev">▾</span></span><span class="amt">10 241 €</span></div>
+  <div class="body">
+    <div class="totline"><span>Suma (B1 + B3)</span><span class="amt">9 310 €</span></div>
+    <div class="totline"><span>Studijos mokestis (10 %)</span><span class="amt">931 €</span></div>
+  </div>
+</div>
+    </div>
+    <section class="collapsible" data-sec="C"><div class="sechead" tabindex="0" role="button" aria-expanded="true"><span class="idx">C</span><h2>Prielaidos ir pastabos</h2><span class="chev">▾</span></div>
+      <div class="cbody"><ol class="notes"><li>Serija: 3 video po 15 s. Pagrindinis formatas 9:16 socialiniams tinklams, papildomai 16:9 versijos „YouTube“ ir svetainei.</li><li>A dalyje pateiktos idėjos yra kryptis. Konkrečius scenarijus pritaikysime, kai sužinosime, ką platforma moko, kam ji skirta ir kuo išsiskiria.</li><li>DI variante humorą kuriame vaizdu, situacijos absurdu ir diktoriaus tekstu. Ilgų dialogų su lūpų sinchronizavimu vengiame, nes DI juose dar atrodo nenatūraliai.</li><li>Filmuotas variantas: 1 filmavimo diena, viena lokacija Kaune, 3 aktoriai ir maža komanda. Jei būtų patogiau, galime filmuoti ir Vilniuje.</li><li>Jūs pateikiate logotipą (geriausia vektorinį), prekės ženklo spalvas ir platformos ekrano vaizdus ar įrašą, kad galiniame kadre parodytume, kaip ji atrodo.</li><li>Scenarijai tvirtinami prieš gamybą. Jų esminiai pakeitimai po patvirtinimo vertinami kaip papildomas darbas.</li><li>Į kainą įskaičiuoti 2 pataisymų ratai. Kiekvienas papildomas ratas: 150 €.</li><li>Rezultatas: MP4 failai, paruošti reklamai socialiniuose tinkluose ir „YouTube“. Panauda: internetas ir socialiniai tinklai.</li><li>Vykdytojas turi teisę naudoti rezultatą savo portfolio nuo pirmo viešo paskelbimo dienos.</li></ol></div></section>
+    <section class="collapsible" data-sec="D"><div class="sechead" tabindex="0" role="button" aria-expanded="true"><span class="idx">D</span><h2>Apmokėjimo sąlygos</h2><span class="chev">▾</span></div>
+      <div class="cbody"><ol class="notes"><li>Avansas: 50 % nuo bendros sumos, apmokamas prieš pradedant darbus. Darbus pradedame gavę avansą.</li><li>Likusi dalis: 50 %, apmokama per 15 dienų nuo sąskaitos išrašymo dienos.</li><li>Atšaukus projektą, kai dalis darbų jau atlikta, už atliktus darbus pateikiama atskira sąskaita pagal faktinę atliktų darbų apimtį.</li></ol></div></section>
+    <section class="collapsible" data-sec="E"><div class="sechead" tabindex="0" role="button" aria-expanded="true"><span class="idx">E</span><h2>Terminai (nuo užsakymo patvirtinimo)</h2><span class="chev">▾</span></div>
+      <div class="cbody">
+        <p style="margin-bottom:8px"><strong>Iki Kalėdų suspėsime, jei laiku gausime užduotį, patvirtinimus ir avansą:</strong></p>
+        <ol class="notes" style="margin-bottom:14px"><li><strong>Iki trečiadienio, gruodžio 9 d.:</strong> patvirtinate užsakymą ir gamybos būdą, apmokate avansą ir pateikiate užduotį: ką platforma moko, kam ji skirta, logotipą ir ekrano vaizdus.</li><li><strong>12-10:</strong> scenarijus ir diktoriaus tekstus patvirtinate tą pačią dieną.</li><li>Aktorius (filmuotame variante) išsirenkate ir komentarus pirmoms versijoms pateikiate tą pačią dieną, kai gaunate pasiūlymus ar versijas.</li></ol>
+        <div class="sched two">
+<div class="schcol"><h3>1 · DI serija · 8 d. d.</h3><ol><li><span class="d">01</span><span>12-10 · Serijos koncepcija ir 3 scenarijai</span></li><li><span class="d">02</span><span>12-11 · Personažai ir aplinkos</span></li><li><span class="d">03</span><span>12-14 · DI video generavimas</span></li><li><span class="d">04</span><span>12-15 · DI video generavimas</span></li><li><span class="d">05</span><span>12-16 · DI video generavimas</span></li><li><span class="d">06</span><span>12-17 · Montažas, garsas, pirmos versijos</span></li><li><span class="d">07</span><span>12-18 · Korekcijos po komentarų</span></li><li><span class="d">08</span><span>12-21 · Galutinių failų atidavimas</span></li></ol></div>
+<div class="schcol"><h3>2 · Filmuota serija · 10 d. d.</h3><ol><li><span class="d">01</span><span>12-10 · Serijos koncepcija ir 3 scenarijai</span></li><li><span class="d">02</span><span>12-11 · Kastingas, lokacijos paieška</span></li><li><span class="d">03</span><span>12-14 · Kastingas, lokacijos paieška</span></li><li><span class="d">04</span><span>12-15 · Lokacijos paieška, aktorių pasirinkimas</span></li><li><span class="d">05</span><span>12-16 · Fitingai, PPM</span></li><li><span class="d">06</span><span>12-17 · Filmavimas Kaune</span></li><li><span class="d">07</span><span>12-18 · Montažas</span></li><li><span class="d">08</span><span>12-21 · Spalvų korekcija, garsas, pirmos versijos</span></li><li><span class="d">09</span><span>12-22 · Korekcijos po komentarų</span></li><li><span class="d">10</span><span>12-23 · Galutinių failų atidavimas</span></li></ol></div>
+        </div>
+        <p class="sched-note">Jei kuris nors iš šių žingsnių vėluoja, galutinio pridavimo data pasislenka tiek pat darbo dienų. Nurodytos mūsų komandos darbo dienos.</p>
+      </div>
+    </section>
+    <footer class="docfoot"><span class="name">Vytautas Jakutis – <a href="https://www.prod.lt" target="_blank" rel="noopener">prod.lt</a></span><span class="contact"><a href="mailto:vytautas@prod.lt">vytautas@prod.lt</a> · +370 685 38288</span></footer>
+  </div>
+  <p class="pagefoot">Pasiūlymas · Reklamų serija mokymosi platformai · v1</p>
+</div>
+<script>
+(function(){
+  var auto = null, allOpen = true;
+  var btn = document.getElementById('toggleAll');
+  function setGroup(tr, collapsed){
+    tr.classList.toggle('collapsed', collapsed);
+    tr.setAttribute('aria-expanded', String(!collapsed));
+    document.querySelectorAll('.child-' + tr.dataset.g).forEach(function(c){ c.classList.toggle('hiddenrow', collapsed); });
+  }
+  function setCard(card, collapsed){
+    card.classList.toggle('collapsed', collapsed);
+    card.querySelector('.head').setAttribute('aria-expanded', String(!collapsed));
+  }
+  function setSec(sec, collapsed){
+    sec.classList.toggle('collapsed', collapsed);
+    sec.querySelector('.sechead').setAttribute('aria-expanded', String(!collapsed));
+  }
+  function setAll(collapsed){
+    document.querySelectorAll('tr.grp').forEach(function(tr){ setGroup(tr, collapsed); });
+    document.querySelectorAll('.totcard').forEach(function(c){ setCard(c, collapsed); });
+    document.querySelectorAll('.collapsible').forEach(function(s){ setSec(s, collapsed); });
+    allOpen = !collapsed;
+    btn.textContent = collapsed ? 'Išskleisti viską' : 'Suskleisti viską';
+  }
+  var hint = document.getElementById('hintTop'), left = 10, tick = null;
+  var doneHint = '<strong>Spauskite ant rodyklyčių, kad išskleistumėte ar suskleistumėte tekstą.</strong>';
+  function stopTick(){ if(tick){ clearInterval(tick); tick = null; } }
+  tick = setInterval(function(){ left -= 1; var cd = document.getElementById('cd'); if(cd && left >= 0) cd.textContent = left; }, 1000);
+  function cancelAuto(){ if(auto){ clearTimeout(auto); auto = null; stopTick(); hint.innerHTML = doneHint; } }
+  function bind(el, fn){
+    el.addEventListener('click', function(){ cancelAuto(); fn(); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cancelAuto(); fn(); } });
+  }
+  document.querySelectorAll('tr.grp').forEach(function(tr){ bind(tr, function(){ setGroup(tr, !tr.classList.contains('collapsed')); }); });
+  document.querySelectorAll('.totcard').forEach(function(c){ bind(c.querySelector('.head'), function(){ setCard(c, !c.classList.contains('collapsed')); }); });
+  document.querySelectorAll('.collapsible').forEach(function(s){ bind(s.querySelector('.sechead'), function(){ setSec(s, !s.classList.contains('collapsed')); }); });
+  btn.addEventListener('click', function(){ cancelAuto(); setAll(allOpen); });
+  function openMain(){
+    document.querySelectorAll('tr.grp').forEach(function(tr){ setGroup(tr, false); });
+    document.querySelectorAll('.collapsible').forEach(function(s){ if(s.dataset.sec === 'C') setSec(s, false); });
+  }
+  setAll(true);
+  auto = setTimeout(function(){ auto = null; openMain(); stopTick(); hint.innerHTML = doneHint; }, 10000);
+})();
+</script>
+
+</body>
+</html>
